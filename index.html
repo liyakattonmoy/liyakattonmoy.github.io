@@ -208,8 +208,7 @@
       <p>An inverter that switches a load between the grid and its own output, monitored by an ESP32 and controlled from a phone.</p>
       <ul>
         <li>I built the power stage: the SPWM driver board, the H-bridge, the transformer and the wiring.</li>
-        <li>I wrote the ESP32 firmware, about 1,100 lines and now on version 6. It reads two ZMPT101B voltage sensors and two ACS712 current sensors, drives a relay that moves the load between grid and inverter, and has Auto, Force Grid and Force Inverter modes on a single button. It shows pages on an SSD1306 OLED and tracks energy use and billing.</li>
-        <li>The ESP32 serves a phone web app over Wi-Fi with a live power-flow diagram and a built-in oscilloscope view. It samples at 5 kHz (100 points per 50 Hz cycle), captures 4 cycles on a rising-edge trigger, removes spikes with a median filter, and reads out frequency, Vpeak and Vrms.</li>
+        <li>I wrote the ESP32 firmware for the inverter. It reads the voltage and current sensors, switches the load between grid and inverter, and serves a phone web app with a live power-flow view and a built-in oscilloscope.</li>
         <li>Sensor calibration is guided: you type in the multimeter reading and the ESP32 works out the factor and saves it. A "zero current sensors" step removes no-load noise in quadrature.</li>
       </ul>
     </article>
@@ -217,13 +216,7 @@
     <div class="minor">
       <article>
         <h3>Video downloader Chrome extension</h3>
-        <p class="context">JavaScript, Manifest V3</p>
-        <p>It finds videos over 1 MB playing in a page, HLS .m3u8 streams included, puts a Download button on the video and lists them with their size in the toolbar popup. Files save through Chrome's Save As.</p>
-      </article>
-      <article>
-        <h3>Power substation visit</h3>
-        <p class="context">EEE362, December 2026</p>
-        <p>A technical report I wrote after visiting a power substation for the course.</p>
+        <p>A Chrome extension I made that finds videos playing on a page and downloads them. It runs on my MacBook.</p>
       </article>
     </div>
   </section>
@@ -241,7 +234,6 @@
         <tr><th scope="row">Summer 2026</th><td class="num">3.70</td></tr>
       </tbody>
     </table>
-    <p>I got an A in my circuits, analog, digital and power electronics courses.</p>
   </section>
 
   <section id="skills" aria-labelledby="skills-h">
