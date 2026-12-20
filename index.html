@@ -14,12 +14,12 @@
     --bg: #03110B;          /* very deep green, almost black */
     --bg-raised: #082319;
     --line: #1C4433;
-    --text: #EEF7F0;
-    --muted: #A3C2B0;
-    --l1: #FF5E62;          /* phase red */
-    --l2: #FFC93C;          /* phase yellow */
-    --l3: #4FAEFF;          /* phase blue */
-    --spwm: #E58A3A;
+    --text: #D9E8DE;
+    --muted: #8FAB9B;
+    --l1: #E07A72;          /* phase red */
+    --l2: #E3BE6A;          /* phase yellow */
+    --l3: #6FA8DC;          /* phase blue */
+    --spwm: #C98B55;
     --measure: 72ch;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -27,7 +27,7 @@
   body {
     margin: 0;
     background:
-      radial-gradient(1200px 600px at 85% -10%, rgba(61,242,166,0.10), transparent 60%),
+      radial-gradient(1200px 600px at 85% -10%, rgba(61,242,166,0.05), transparent 60%),
       var(--bg);
     color: var(--text);
     font-family: "Archivo", system-ui, sans-serif;
@@ -37,7 +37,7 @@
   .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
   h1, h2, h3 { font-stretch: 62%; font-weight: 800; line-height: 1.05; margin: 0; }
   h2 { font-size: clamp(2.1rem, 6vw, 2.9rem); margin-bottom: 1.4rem; display: flex; align-items: center; gap: 0.75rem; }
-  h2::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--dot, var(--l1)); box-shadow: 0 0 14px var(--dot, var(--l1)); flex: none; }
+  h2::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--dot, var(--l1));  flex: none; }
   #projects  { --dot: var(--l1); }
   #education { --dot: var(--l2); }
   #skills    { --dot: var(--l3); }
@@ -50,7 +50,7 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 0.22em;
   }
-  a:hover { color: #FFE08A; text-decoration-thickness: 3px; }
+  a:hover { color: #F0D08F; text-decoration-thickness: 3px; }
   :focus-visible { outline: 3px solid var(--l2); outline-offset: 3px; border-radius: 2px; }
   .skip { position: absolute; left: 1rem; top: -3rem; background: var(--l2); color: var(--bg); padding: 0.5rem 0.75rem; font-weight: 700; }
   .skip:focus { top: 1rem; }
@@ -62,10 +62,9 @@
     width: clamp(80px, 18vw, 128px); height: auto; aspect-ratio: 1;
     border-radius: 50%; object-fit: cover; flex: none;
     border: 3px solid var(--bg);
-    box-shadow: 0 0 0 3px var(--l1), 0 0 0 6px var(--bg), 0 0 0 9px var(--l2), 0 0 0 12px var(--bg), 0 0 0 15px var(--l3);
-    margin: 15px;
+    box-shadow: 0 0 0 2px var(--line);
   }
-  h1 { font-size: clamp(2.9rem, 12vw, 5.5rem); color: #FFFFFF; }
+  h1 { font-size: clamp(2.9rem, 12vw, 5.5rem); color: #EAF3EC; }
   .fullname { color: var(--muted); font-size: 0.95rem; margin: 0.35rem 0 0; }
   .role { font-size: clamp(1.15rem, 3vw, 1.35rem); margin: 1.5rem 0 0; max-width: 58ch; }
 
@@ -86,7 +85,7 @@
   .scope svg { display: block; width: 100%; height: clamp(170px, 26vw, 290px); }
   .scope .axis { stroke: rgba(160,230,190,0.35); stroke-width: 1; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
   .scope .sine { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .scope .glow { stroke-width: 10; opacity: 0.22; filter: blur(4px); }
+  .scope .glow { stroke-width: 8; opacity: 0.1; filter: blur(4px); }
   .scope .l1 { stroke: var(--l1); }
   .scope .l2 { stroke: var(--l2); }
   .scope .l3 { stroke: var(--l3); }
@@ -113,7 +112,7 @@
     .scope .pwm { animation-duration: 2.8s; animation-delay: 0.3s; }
     .scope .glow { opacity: 0; animation: glow 1s ease-out 2.6s forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes glow { to { opacity: 0.22; } }
+    @keyframes glow { to { opacity: 0.1; } }
   }
 
   /* Sections */
@@ -129,10 +128,10 @@
     overflow: hidden;
   }
   .featured::before {
-    content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
     background: linear-gradient(90deg, var(--l1) 0 33.3%, var(--l2) 33.3% 66.6%, var(--l3) 66.6%);
   }
-  .featured h3 { font-size: clamp(1.9rem, 5.5vw, 2.5rem); color: #fff; }
+  .featured h3 { font-size: clamp(1.9rem, 5.5vw, 2.5rem); }
   .context { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
   .featured ul { margin: 0 0 0.25rem; padding-left: 1.15rem; }
   .featured li { margin-bottom: 0.65rem; }
@@ -205,11 +204,11 @@
     <article class="featured">
       <h3>Smart hybrid solar inverter</h3>
       <p class="context">EEE299, North South University. My main project.</p>
-      <p>An inverter that switches a load between the grid and its own output, monitored by an ESP32 and controlled from a phone.</p>
+      <p>A solar inverter that switches a load between the grid and its own output, monitored from a phone.</p>
       <ul>
-        <li>I built the power stage: the SPWM driver board, the H-bridge, the transformer and the wiring.</li>
-        <li>I wrote the ESP32 firmware for the inverter. It reads the voltage and current sensors, switches the load between grid and inverter, and serves a phone web app with a live power-flow view and a built-in oscilloscope.</li>
-        <li>Sensor calibration is guided: you type in the multimeter reading and the ESP32 works out the factor and saves it. A "zero current sensors" step removes no-load noise in quadrature.</li>
+        <li>Built the power stage: SPWM driver board, H-bridge and transformer.</li>
+        <li>Wrote the ESP32 firmware for sensing, grid switching and a phone web app with a live oscilloscope view.</li>
+        <li>Added guided sensor calibration against a multimeter.</li>
       </ul>
     </article>
 
@@ -217,6 +216,11 @@
       <article>
         <h3>Video downloader Chrome extension</h3>
         <p>A Chrome extension I made that finds videos playing on a page and downloads them. It runs on my MacBook.</p>
+      </article>
+      <article>
+        <h3>Home server on my Wi-Fi router</h3>
+        <p class="context">In progress</p>
+        <p>Setting up OpenWrt on my Cudy WR1300 so it runs as a small home server. A USB drive on it already streams my media to my Mac.</p>
       </article>
     </div>
   </section>
@@ -244,6 +248,7 @@
       <dt>Mathematics</dt><dd>Calculus and the maths behind circuit and signal analysis</dd>
       <dt>Programming</dt><dd>C, Python, MATLAB</dd>
       <dt>Hardware</dt><dd>Arduino and ESP32, Eagle for PCB layout, breadboard prototyping, sensor calibration</dd>
+      <dt>Phones</dt><dd>Rooting Android phones and installing custom ROMs</dd>
       <dt>Tools</dt><dd>Excel</dd>
       <dt>Languages</dt><dd>Bengali, English</dd>
     </dl>
